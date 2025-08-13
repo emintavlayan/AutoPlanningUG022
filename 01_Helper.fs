@@ -13,12 +13,16 @@ module VMS.TPS.Helpers
 open System.Text.RegularExpressions
 open System.Windows.Forms
 
-let tryGetCourseNumber (courseId: string) : int option =
-    let pattern = @"^c(\d{1,2})$"
-    let m = Regex.Match(courseId, pattern, RegexOptions.IgnoreCase)
+let tryGetCourseNumber (courseId : string) : int option =
+    let pattern =
+        @"^c(\d{1,2})$"
+
+    let m =
+        Regex.Match(courseId, pattern, RegexOptions.IgnoreCase)
 
     if m.Success then
-        let g = m.Groups.[1].Value
+        let g =
+            m.Groups.[1].Value
 
         match System.Int32.TryParse(g) with
         | true, n -> Some n
@@ -26,9 +30,11 @@ let tryGetCourseNumber (courseId: string) : int option =
     else
         None
 
-let showMessageBox text = MessageBox.Show(text) |> ignore
+let showMessageBox text =
+    MessageBox.Show(text)
+    |> ignore
 
-let getSelectedRadio (controls: Control.ControlCollection) =
+let getSelectedRadio (controls : Control.ControlCollection) =
     controls
     |> Seq.cast<Control>
     |> Seq.choose (function

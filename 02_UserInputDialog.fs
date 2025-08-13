@@ -15,7 +15,9 @@ open System.Drawing
 open VMS.TPS.Helpers
 
 let showAcceleratorSelectionDialog () : string option =
-    use dialog = new Form(Text = "UG022")
+    use dialog =
+        new Form(Text = "UG022")
+
     dialog.ClientSize <- Size(400, 400)
 
     let panel =
@@ -42,7 +44,10 @@ let showAcceleratorSelectionDialog () : string option =
         options
         |> List.map (fun option ->
             let r =
-                new RadioButton(Text = option, Font = new Font(FontFamily.GenericSansSerif, 12.0f))
+                new RadioButton(
+                    Text = option,
+                    Font = new Font(FontFamily.GenericSansSerif, 12.0f)
+                )
 
             if option = "App07" then
                 r.Checked <- true
@@ -51,7 +56,10 @@ let showAcceleratorSelectionDialog () : string option =
             r)
 
     let ok =
-        new Button(Text = "OK", Font = new Font(FontFamily.GenericSansSerif, 12.0f, FontStyle.Bold))
+        new Button(
+            Text = "OK",
+            Font = new Font(FontFamily.GenericSansSerif, 12.0f, FontStyle.Bold)
+        )
 
     ok.Click.Add(fun _ -> dialog.Close())
     panel.Controls.Add(ok)

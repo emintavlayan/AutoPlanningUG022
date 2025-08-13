@@ -8,11 +8,13 @@
     <AssemblyName>$(MSBuildProjectName).esapi</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <None Include=".editorconfig" />
     <Compile Include="01_Helper.fs" />
     <Compile Include="02_UserInputDialog.fs" />
     <Compile Include="03_PlanBuilder.fs" />
     <Compile Include="04_Main.fs" />
   </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="VMS.TPS.Common.Model.API">
