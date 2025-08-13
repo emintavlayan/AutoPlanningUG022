@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework> 
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarnOn>3390;$(WarnOn)</WarnOn>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>$(MSBuildProjectName).esapi</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="01_Helper.fs" />
+    <Compile Include="02_UserInputDialog.fs" />
+    <Compile Include="03_PlanBuilder.fs" />
+    <Compile Include="04_Main.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="VMS.TPS.Common.Model.API">
+      <HintPath>..\..\..\..\Program Files (x86)\Varian\RTM\18.0\esapi\API\VMS.TPS.Common.Model.API.dll</HintPath>
+    </Reference>
+    <Reference Include="VMS.TPS.Common.Model.Types">
+      <HintPath>..\..\..\..\Program Files (x86)\Varian\RTM\18.0\esapi\API\VMS.TPS.Common.Model.Types.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
