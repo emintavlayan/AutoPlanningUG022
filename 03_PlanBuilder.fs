@@ -35,7 +35,7 @@ let createPhantomStructureSet (patient : Patient) =
         1.0
     )
 
-/// Adds a horizontal and vertical plan with static beams
+/// Adds 2 plans for Right(H) and Left(V) (in danish :)) with static beams
 let addPlansWithBeams
     (context : ScriptContext)
     (structureSet : StructureSet)
